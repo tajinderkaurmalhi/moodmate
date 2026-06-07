@@ -1,0 +1,8 @@
+flask
+python-dotenv
+openai
+librosa
+numpy
+soundfile
+flask  # ya FastAPI
+tensorflow  # model load karan layi

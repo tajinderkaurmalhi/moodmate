@@ -1,0 +1,23 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9aa6ff"></stop>
+      <stop offset="100%" stop-color="#e8ebff"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="100%" height="100%" fill="url(#sky)"></rect>
+
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.95">
+    <ellipse cx="200" cy="200" rx="160" ry="70"></ellipse>
+    <ellipse cx="350" cy="190" rx="140" ry="60"></ellipse>
+
+    <ellipse cx="1050" cy="230" rx="180" ry="80"></ellipse>
+    <ellipse cx="1200" cy="220" rx="150" ry="70"></ellipse>
+  </g>
+
+  <!-- Bottom hills -->
+  <path d="M0 620 C 300 720, 600 560, 900 640, 1200 720, 1440 660 L1440 900 L0 900 Z" fill="#ffffff"></path>
+</svg>
