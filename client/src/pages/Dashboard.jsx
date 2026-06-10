@@ -4,6 +4,7 @@ import {
   LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, 
   Tooltip, ResponsiveContainer, BarChart, Bar, Cell,LabelList, Legend // <--- Legend add karo
 } from "recharts";
+import API from "../api";
 import axios from "axios";
 
 // ShadCN UI imports
@@ -67,7 +68,7 @@ const memoBarData = useMemo(() => weeklyData, [weeklyData]);
 const fetchMoodData = async () => {
   try {
     const token = localStorage.getItem("token");
-    const res = await fetch("http://localhost:5000/api/mood/my-moods", {
+    const res = await fetch("https://moodmate-8duz.onrender.com/api/mood/my-moods", {
       headers: { Authorization: `Bearer ${token}` },
     });
 
@@ -114,7 +115,7 @@ const fetchMoodData = async () => {
       return;
     }
 
-    const res = await fetch("http://localhost:5000/api/ai/mood-insight", {
+    const res = await fetch("https://moodmate-8duz.onrender.com/api/ai/mood-insight", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ history: moodScores }),
@@ -136,7 +137,7 @@ const fetchMoodData = async () => {
 
   const checkIfLoggedToday = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/mood/my-moods", {
+      const res = await fetch("https://moodmate-8duz.onrender.com/api/mood/my-moods", {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
       const moods = await res.json();
@@ -167,7 +168,7 @@ useEffect(() => {
     if (!token) return;
 
     try {
-      const res = await fetch("http://localhost:5000/api/mood/weekly", {
+      const res = await fetch("https://moodmate-8duz.onrender.com/api/mood/weekly", {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -197,7 +198,7 @@ const fetchDailySuggestion = async () => {
   try {
     // 1. Port 5001 check karo (tuhade backend wala)
     // 2. Route /ai/suggestion check karo
-    const response = await fetch("http://localhost:5000/ai/suggestion", {
+    const response = await fetch("https://moodmate-8duz.onrender.com/ai/suggestion", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -226,7 +227,7 @@ const fetchDailySuggestion = async () => {
 const saveMood = async () => {
   if (!selectedMood) return alert("Please select an emoji!");
   try {
-    const res = await fetch("http://localhost:5000/api/mood/add", {
+    const res = await fetch("https://moodmate-8duz.onrender.com/api/mood/add", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("token")}` },
       body: JSON.stringify({ mood: selectedMood.mood, moodScore: selectedMood.score, note: moodNote }),
@@ -280,7 +281,7 @@ const generateLifeOpsPlan = async () => {
   try {
     setLifeOpsLoading(true);
     
-    const res = await fetch("http://localhost:5000/api/lifeops/generate", {
+    const res = await fetch("https://moodmate-8duz.onrender.com/api/lifeops/generate", {
       method: "POST",
       headers: { 
         "Content-Type": "application/json", 
@@ -331,7 +332,7 @@ const handleSendMessage = async () => {
   setIsTyping(true);
 
   try {
-    const res = await fetch("http://localhost:5000/ai/chat", {
+    const res = await fetch("https://moodmate-8duz.onrender.com/ai/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message: chatInput }),

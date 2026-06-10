@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import axios from "axios";
-
+import API from "../api";
 const Profile = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -15,7 +15,7 @@ useEffect(() => {
   const fetchProfile = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/auth/profile", // ✅ FIXED
+        "https://moodmate-8duz.onrender.com/api/auth/profile", // ✅ FIXED
         {
           headers: { Authorization: `Bearer ${token}` },
         }

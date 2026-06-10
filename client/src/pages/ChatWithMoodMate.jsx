@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Send, Smile, Paperclip, Trash2 } from "lucide-react";
-
+import API from "../api";
 export default function FullChatPage() {
   const navigate = useNavigate();
   const [input, setInput] = useState("");

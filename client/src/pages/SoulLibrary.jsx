@@ -3,7 +3,7 @@ import axios from 'axios';
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Loader2, Sparkles, ArrowLeft, Leaf, BookOpen } from "lucide-react";
-
+import API from "../api";
 const SoulLibrary = ({ userMood = "Neutral" }) => {
   const [selectedLanguage, setSelectedLanguage] = useState(null);
   const [story, setStory] = useState("");

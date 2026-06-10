@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import axios from "axios";
-
+import API from "../api";
 const Account = () => {
   const [currentPass, setCurrentPass] = useState("");
   const [newPass, setNewPass] = useState("");
@@ -15,7 +15,7 @@ const Account = () => {
   const updatePassword = async () => {
     try {
       const res = await axios.put(
-        "http://localhost:5000/api/account/change-password",
+        "https://moodmate-8duz.onrender.com/api/account/change-password",
         { currentPass, newPass },
         {
           headers: {
@@ -38,7 +38,7 @@ const Account = () => {
 
     try {
       const res = await axios.delete(
-        "http://localhost:5000/api/account/delete-account",
+        "https://moodmate-8duz.onrender.com/api/account/delete-account",
         {
           headers: {
             Authorization: `Bearer ${token}`,

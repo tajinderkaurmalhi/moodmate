@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from "recharts";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-
+import API from "../api";
 const MoodHistory = () => {
   const [filter, setFilter] = useState("Day"); // Default "Day"
   const [rawMoods, setRawMoods] = useState([]);
